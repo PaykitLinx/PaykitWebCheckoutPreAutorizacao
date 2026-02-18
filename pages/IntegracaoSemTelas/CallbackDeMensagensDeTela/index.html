@@ -1,0 +1,2219 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../TabelaDeUsoTiposDeDados/">
+      
+      
+      <link rel="icon" href="../../icone/logo.ico">
+      <meta name="generator" content="mkdocs-1.5.3, mkdocs-material-9.4.14">
+    
+    
+      
+        <title>Callback de mensagens de tela - Paykit Web Checkout</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.fad675c6.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.356b1318.min.css">
+      
+      
+  
+  
+    
+    
+  
+    
+    
+  
+  
+  <style>:root{--md-admonition-icon--note:url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M1 7.775V2.75C1 1.784 1.784 1 2.75 1h5.025c.464 0 .91.184 1.238.513l6.25 6.25a1.75 1.75 0 0 1 0 2.474l-5.026 5.026a1.75 1.75 0 0 1-2.474 0l-6.25-6.25A1.752 1.752 0 0 1 1 7.775Zm1.5 0c0 .066.026.13.073.177l6.25 6.25a.25.25 0 0 0 .354 0l5.025-5.025a.25.25 0 0 0 0-.354l-6.25-6.25a.25.25 0 0 0-.177-.073H2.75a.25.25 0 0 0-.25.25ZM6 5a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z"/></svg>');--md-admonition-icon--warning:url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 14h-2V9h2m0 9h-2v-2h2M1 21h22L12 2 1 21Z"/></svg>');}</style>
+
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../css/custom.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+   <link href="../../../assets/stylesheets/glightbox.min.css" rel="stylesheet"/><style>
+        html.glightbox-open { overflow: initial; height: 100%; }
+        .gslide-title { margin-top: 0px; user-select: text; }
+        .gslide-desc { color: #666; user-select: text; }
+        .gslide-image img { background: white; }
+        
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color);}
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color);}
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color);}
+            </style> <script src="../../../assets/javascripts/glightbox.min.js"></script></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="indigo">
+  
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&"object"==typeof palette.color)for(var key of Object.keys(palette.color))document.body.setAttribute("data-md-color-"+key,palette.color[key])</script>
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#callback-de-mensagens-de-tela" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Paykit Web Checkout" class="md-header__button md-logo" aria-label="Paykit Web Checkout" data-md-component="logo">
+      
+  <img src="../../images/logolinx.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Paykit Web Checkout
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Callback de mensagens de tela
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12c0-2.42-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Paykit Web Checkout" class="md-nav__button md-logo" aria-label="Paykit Web Checkout" data-md-component="logo">
+      
+  <img src="../../images/logolinx.png" alt="logo">
+
+    </a>
+    Paykit Web Checkout
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Introdução
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../FluxoComunicacao/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Fluxo de comunicação
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ImportandoWebCheckout/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Importando o Web Checkout
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../RealizandoAtivacao/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Realizando a ativação
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../RealizandoAutenticacao/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Autenticação
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            Autenticação
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../RealizandoAutenticacao/CallbackDeTransacoesPendentes/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Callback de transações pendentes no múltiplos pagamentos
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../RealizandoAutenticacao/CallbackDeInformacoesDaTransacaoCorrente.md" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Callback de informações da transação corrente
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CallbackDeErro/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Callback de erro
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../Pagamento/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Pagamento
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            Pagamento
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Pagamento/PagamentoDebito/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Pagamento Débito
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Pagamento/PagamentoVoucher/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Pagamento Voucher
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Pagamento/PagamentoCredito/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Pagamento Crédito
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Pagamento/PagamentoCrediario/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Pagamento Crediário
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Pagamento/PagamentoQRCode/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Pagamento QRCode
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Pagamento/CapturaDadosTransacao/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Capturar os dados da transação
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Pagamento/PagamentoPreAutorizacao/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Pré Autorização
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../FuncoesAdministrativas/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Funções Administrativas
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            Funções Administrativas
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../FuncoesAdministrativas/CancelamentoPagamento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Cancelamento de pagamentos
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../FuncoesAdministrativas/ReimpressaoEspecifica/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Reimpressão Específica
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../FuncoesAdministrativas/ReimpressaoUltimoComprovante/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Reimpressão do Último Comprovante
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../FuncoesAdministrativas/ResolucaoPendencia/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Método de resolução de pendência via Número de Controle
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../MultiplosPagamentos/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Múltiplos pagamentos
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            Múltiplos pagamentos
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MultiplosPagamentos/ConfirmaDesfazPagamento/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Confirmando ou desfazendo os pagamentos
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SolicitaInformacoesPinpad/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Solicitar informações pelo Pinpad
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ObterDadosConfiguracaoPDV/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Obter informações de configuração do PDV
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ObterDadosDoPinpad/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Obter dados do Pinpad conectado ao PDV
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_13" checked>
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Integração sem telas
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_13" id="__nav_13_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_13">
+            <span class="md-nav__icon md-icon"></span>
+            Integração sem telas
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Callback de mensagens de tela
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Callback de mensagens de tela
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#callback-de-mensagens-de-tela" class="md-nav__link">
+    <span class="md-ellipsis">
+      Callback de mensagens de tela
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Callback de mensagens de tela">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#areas-da-tela" class="md-nav__link">
+    <span class="md-ellipsis">
+      Areas da tela
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parametro-de-entrada" class="md-nav__link">
+    <span class="md-ellipsis">
+      Parâmetro de entrada
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Parâmetro de entrada">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tipos-de-dados" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tipos de dados
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tipos de dados">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#subtipos-de-dados" class="md-nav__link">
+    <span class="md-ellipsis">
+      Subtipos de dados
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#botoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Botões
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#objeto-para-exibicao-de-um-menu-de-selecao" class="md-nav__link">
+    <span class="md-ellipsis">
+      Objeto para exibição de um menu de seleção
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parametro-de-saida" class="md-nav__link">
+    <span class="md-ellipsis">
+      Parâmetro de saída
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Parâmetro de saída">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sintaxe" class="md-nav__link">
+    <span class="md-ellipsis">
+      Sintaxe
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exemplo" class="md-nav__link">
+    <span class="md-ellipsis">
+      Exemplo
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cancelar-operacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      Cancelar operação
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TabelaDeUsoTiposDeDados/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tabela de uso dos tipos de dados
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ExemplosDeUsoTiposDeDados/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Exemplos de uso dos tipos de dados
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CodigosRetorno/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Códigos de retorno
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CodigoMotivoNegada/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Códigos de operações negadas
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_16" >
+        
+          
+          <label class="md-nav__link" for="__nav_16" id="__nav_16_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Apendice
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_16_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_16">
+            <span class="md-nav__icon md-icon"></span>
+            Apendice
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://paykitlinx.github.io/PaykitApiDesktop/pages/Apendice/MapaDeTerminais/" target="_blank" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Mapa de terminais homologados
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://paykitlinx.github.io/PaykitApiDesktop/pages/Apendice/Contatos/" target="_blank" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Contatos
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://paykitlinx.github.io/PaykitApiDesktop/pages/Apendice/RedesAutorizadasDTEF8/" target="_blank" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Redes Autorizadoras D-TEF 8
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://paykitlinx.github.io/PaykitApiDesktop/pages/Apendice/Operadoras/" target="_blank" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Operadoras
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://paykitlinx.github.io/PaykitApiDesktop/pages/Apendice/Bandeiras/" target="_blank" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Bandeiras
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Apendice/HistoricoDeRevisao/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Historico de revisão
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../FAQ/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    FAQ
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#callback-de-mensagens-de-tela" class="md-nav__link">
+    <span class="md-ellipsis">
+      Callback de mensagens de tela
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Callback de mensagens de tela">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#areas-da-tela" class="md-nav__link">
+    <span class="md-ellipsis">
+      Areas da tela
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parametro-de-entrada" class="md-nav__link">
+    <span class="md-ellipsis">
+      Parâmetro de entrada
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Parâmetro de entrada">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tipos-de-dados" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tipos de dados
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tipos de dados">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#subtipos-de-dados" class="md-nav__link">
+    <span class="md-ellipsis">
+      Subtipos de dados
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#botoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Botões
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#objeto-para-exibicao-de-um-menu-de-selecao" class="md-nav__link">
+    <span class="md-ellipsis">
+      Objeto para exibição de um menu de seleção
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parametro-de-saida" class="md-nav__link">
+    <span class="md-ellipsis">
+      Parâmetro de saída
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Parâmetro de saída">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sintaxe" class="md-nav__link">
+    <span class="md-ellipsis">
+      Sintaxe
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exemplo" class="md-nav__link">
+    <span class="md-ellipsis">
+      Exemplo
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cancelar-operacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      Cancelar operação
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  <h1>Callback de mensagens de tela</h1>
+
+<h2 id="callback-de-mensagens-de-tela"><strong>Callback de mensagens de tela</strong></h2>
+<hr />
+<p>Esta callback será executada no WebCheckout toda a vez que o Paykit necessitar exibir uma informação ao usuário ou então solicitar a coleta de um dado. Os dados exibidos podem ser mensagens informativas sobre o fluxo da transação no Paykit, uma mensagem de erro, o status do pinpad, etc. Os dados solicitados podem ser: uma matrícula, o valor de uma transação, uma data, a seleção de uma opção em um menu, etc.
+O parâmetro de entrada será um objeto JSON indentificando a coleta ou exibição que a Automação deverá realizar e ao finalizar deverá ser retornado um objeto JSON informado a ação tomada pelo usário e o dado coletado se houver.</p>
+<h3 id="areas-da-tela"><strong>Areas da tela</strong></h3>
+<p>Uma janela do Paykit possui 4 áreas distintas onde as mensagens recebidas podem ser exibidas:</p>
+<ul>
+<li><strong>Titulo</strong>    -   Topo da janela onde uma informação persistente pode ser exibida, ex.: o tipo de transação executada.</li>
+<li><strong>Coleta</strong>    -   Apresentação das informações de coleta solicitadas sendo substituida integralmente a cada nova mensagem, ex.: digitação do valor da transação.</li>
+<li><strong>Mensagem</strong>  -   Mensagens informativas ao usuário, permitindo ao WebCheckout informar o fluxo dos processos sendo executados</li>
+<li><strong>Adicional</strong> -   Mensagens informativas persistentes ao usuário, ex.: nome da rede adquirente.</li>
+<li><strong>Botões</strong>    -   Area onde os botões que devem ser disponibilizados ao usuário devem ser exibidos até o termino da coleta solicitada ou exibição de mensagem</li>
+</ul>
+<figure>
+<p><a class="glightbox" href="../../../images/AreasJanela.png" data-type="image" data-width="100%" data-height="auto" data-desc-position="bottom"><img alt="Image title" src="../../../images/AreasJanela.png" /></a>
+  </p>
+<figcaption>Exemplo de diagramação das areas da janela do WebCheckout</figcaption>
+</figure>
+<h3 id="parametro-de-entrada"><strong>Parâmetro de entrada</strong></h3>
+<p>O método de callback irá receber do WebCheckout um objeto JSON.
+<div class="language-JSon highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p">{</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="kc">t</span><span class="err">ype</span><span class="p">:</span><span class="w"> </span><span class="err">i</span><span class="kc">nte</span><span class="err">ger;</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="err">subType</span><span class="p">:</span><span class="w"> </span><span class="err">i</span><span class="kc">nte</span><span class="err">ger;</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span><span class="err">bu</span><span class="kc">tt</span><span class="err">o</span><span class="kc">n</span><span class="p">:</span><span class="w"> </span><span class="err">i</span><span class="kc">nte</span><span class="err">ger;</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">  </span><span class="err">cap</span><span class="kc">t</span><span class="err">io</span><span class="kc">n</span><span class="p">:</span><span class="w"> </span><span class="err">s</span><span class="kc">tr</span><span class="err">i</span><span class="kc">n</span><span class="err">g;</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">  </span><span class="err">de</span><span class="kc">fault</span><span class="err">Value</span><span class="p">:</span><span class="w"> </span><span class="err">s</span><span class="kc">tr</span><span class="err">i</span><span class="kc">n</span><span class="err">g;</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">  </span><span class="err">isSecure</span><span class="p">:</span><span class="w"> </span><span class="err">boolea</span><span class="kc">n</span><span class="err">;</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">  </span><span class="err">mi</span><span class="kc">n</span><span class="err">Size</span><span class="p">:</span><span class="w"> </span><span class="err">i</span><span class="kc">nte</span><span class="err">ger;</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">  </span><span class="err">maxSize</span><span class="p">:</span><span class="w"> </span><span class="err">i</span><span class="kc">nte</span><span class="err">ger;</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">  </span><span class="err">decimals</span><span class="p">:</span><span class="w"> </span><span class="err">i</span><span class="kc">nte</span><span class="err">ger;</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">  </span><span class="err">mi</span><span class="kc">n</span><span class="err">Value</span><span class="p">:</span><span class="w"> </span><span class="err">i</span><span class="kc">nte</span><span class="err">ger;</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">  </span><span class="err">maxValue</span><span class="p">:</span><span class="w"> </span><span class="err">i</span><span class="kc">nte</span><span class="err">ger;</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="p">}</span>
+</span></code></pre></div></p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>type</td>
+<td>integer</td>
+<td>Tipo do valor a ser coletado</td>
+</tr>
+<tr>
+<td>subType</td>
+<td>integer</td>
+<td>Categoria especifica do tipo</td>
+</tr>
+<tr>
+<td>button</td>
+<td>integer</td>
+<td>Identificador dos botões que devem ser apresentados ao usuario</td>
+</tr>
+<tr>
+<td>caption</td>
+<td>string</td>
+<td>Descritivo do campo a ser coletado ou exibido</td>
+</tr>
+<tr>
+<td>defaultValue</td>
+<td></td>
+<td>Valor inicial do campo de input, o valor recebido neste campo depente de 'type'</td>
+</tr>
+<tr>
+<td>isSecure</td>
+<td>boolean</td>
+<td>Indica se os dados coletados devem ser exibidos protegidos '*', ex.:senha</td>
+</tr>
+<tr>
+<td>minSize</td>
+<td>integer</td>
+<td>tamanho minimo dos dados coletados</td>
+</tr>
+<tr>
+<td>maxSize</td>
+<td>integer</td>
+<td>tamanho maximo dos dados coletados</td>
+</tr>
+<tr>
+<td>decimals</td>
+<td>integer</td>
+<td>quantidade de digitos decimais, esta quantidade deve ser considerada em minSize e maxSize, ex.:minSize=6, decimals=2, significa que o valor será 4 interios e duas deicmais</td>
+</tr>
+<tr>
+<td>minValue</td>
+<td>integer</td>
+<td>valor minimo aceito para os dados coletados</td>
+</tr>
+<tr>
+<td>maxValue</td>
+<td>integer</td>
+<td>valor maximo aceito para os dados coletados</td>
+</tr>
+</tbody>
+</table>
+<h4 id="tipos-de-dados"><strong>Tipos de dados</strong></h4>
+<p>Tabela com os tipos de dados que serão utilizados, a area da tela afetada e a descrição da informações representada</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Valor</th>
+<th>Area</th>
+<th>defaultValue</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CURRENCY</td>
+<td>0</td>
+<td>Coleta</td>
+<td>double</td>
+<td>Valor numérico representando um valor montário</td>
+</tr>
+<tr>
+<td>AMOUNT</td>
+<td>1</td>
+<td>Coleta</td>
+<td>double</td>
+<td>Valor numérico representando uma quantidade</td>
+</tr>
+<tr>
+<td>NUMBER</td>
+<td>2</td>
+<td>Coleta</td>
+<td>integer</td>
+<td>Valor numérico representando um inteiro</td>
+</tr>
+<tr>
+<td>TEXT</td>
+<td>3</td>
+<td>Coleta</td>
+<td>string</td>
+<td>Representa uma string de texto</td>
+</tr>
+<tr>
+<td>DATE</td>
+<td>4</td>
+<td>Coleta</td>
+<td>string</td>
+<td>Representa uma data, deve-se verificar o tipo de data no campo 'subType'</td>
+</tr>
+<tr>
+<td>DISPLAY</td>
+<td>5</td>
+<td>Mensagem</td>
+<td>string</td>
+<td>Apresenta um texto informativo, deve-se verificar o campo 'subType' para identificar o tipo de mensagem</td>
+</tr>
+<tr>
+<td>TEXT_BOX</td>
+<td>6</td>
+<td>Coleta</td>
+<td>string</td>
+<td>Apresenta um texto em multiplas linhas <strong>uso futuro</strong></td>
+</tr>
+<tr>
+<td>LIST</td>
+<td>7</td>
+<td>Coleta</td>
+<td>JSON</td>
+<td>Apresenta um menu de seleção conforme o objeto JSON presente em 'defaultValue'</td>
+</tr>
+<tr>
+<td>TITLE</td>
+<td>8</td>
+<td>Titulo</td>
+<td>string</td>
+<td>Altera o titulo da janela, utilizado para identificar a transação que está ocorrendo</td>
+</tr>
+<tr>
+<td>ACQUIRER</td>
+<td>9</td>
+<td>Adicional</td>
+<td>string</td>
+<td>Deve exibir em area separada da tela uma imagem ou texto identificando a rede da transação</td>
+</tr>
+<tr>
+<td>COMMAND</td>
+<td>10</td>
+<td>Coleta</td>
+<td>string</td>
+<td>Ação que deve ser executada conforme o 'subType'</td>
+</tr>
+<tr>
+<td>CLEAR</td>
+<td>11</td>
+<td>Todas</td>
+<td></td>
+<td>Ação limpeza das areas da tela, conforme o 'subType'</td>
+</tr>
+</tbody>
+</table>
+<h5 id="subtipos-de-dados"><strong>Subtipos de dados</strong></h5>
+<p>Tabela com os subtipos de dados complementares aos tipos de dado, destinam-se ao detalhamento do comportamento na coleta de um tipo especifico, nem todos os tipo necessitam de um subtipo.</p>
+<table>
+<thead>
+<tr>
+<th>SubType</th>
+<th>Valor</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NONE</td>
+<td>0</td>
+<td>Não necessita tratamento adicional</td>
+</tr>
+<tr>
+<td>DATE_DDMMYY</td>
+<td>1</td>
+<td>'type' deve ser coletado no formato 'DD/MM/YY'</td>
+</tr>
+<tr>
+<td>DATE_MMDDYY</td>
+<td>2</td>
+<td>'type' deve ser coletado no formato 'MM/DD/YY'</td>
+</tr>
+<tr>
+<td>DATE_DDMMYYYY</td>
+<td>3</td>
+<td>'type' deve ser coletado no formato 'DD/MM/YYYY'</td>
+</tr>
+<tr>
+<td>DATE_MMDDYYYY</td>
+<td>4</td>
+<td>'type' deve ser coletado no formato 'MM/DD/YYYY'</td>
+</tr>
+<tr>
+<td>DATE_MMYY</td>
+<td>5</td>
+<td>'type' deve ser coletado no formato 'MM/YY'</td>
+</tr>
+<tr>
+<td>DATE_MMYYYY</td>
+<td>6</td>
+<td>'type' deve ser coletado no formato 'MM/YYYY'</td>
+</tr>
+<tr>
+<td>DISPLAY_NONE</td>
+<td>7</td>
+<td>'type' é mensagem normal, sem tratamento especifico</td>
+</tr>
+<tr>
+<td>DISPLAY_INFO</td>
+<td>8</td>
+<td>'type' é uma mensagem informativa</td>
+</tr>
+<tr>
+<td>DISPLAY_WARNING</td>
+<td>9</td>
+<td>'type' é uma mensagem de alerta</td>
+</tr>
+<tr>
+<td>DISPLAY_ERROR</td>
+<td>10</td>
+<td>'type' é uma mensagem de erro</td>
+</tr>
+<tr>
+<td>ACQUIRER_TEXT</td>
+<td>11</td>
+<td>'defaultValue' conterá o nome da rede da transação</td>
+</tr>
+<tr>
+<td>COMMAND_001</td>
+<td>12</td>
+<td>'defaultValue' conterá um QRCode que deve ser exibido</td>
+</tr>
+<tr>
+<td>COMMAND_002</td>
+<td>13</td>
+<td>'defaultValue' conterá uma lista de wallets disponiveis para uso no QR, com os nomes separados por ';'</td>
+</tr>
+<tr>
+<td>CLEAR_ALL</td>
+<td>14</td>
+<td>Limpa todas as areas da tela</td>
+</tr>
+<tr>
+<td>CLEAR_TITLE</td>
+<td>15</td>
+<td>Limpa o titulo da tela</td>
+</tr>
+<tr>
+<td>CLEAR_INFO</td>
+<td>16</td>
+<td>Limpa a area de mensagens</td>
+</tr>
+<tr>
+<td>CLEAR_DATA</td>
+<td>17</td>
+<td>Limpa a area de coleta de dados</td>
+</tr>
+<tr>
+<td>CLEAR_BUTTON</td>
+<td>18</td>
+<td>Limpa a area de botões</td>
+</tr>
+<tr>
+<td>CLEAR_ADICTIONAL</td>
+<td>19</td>
+<td>Limpa a area de informações adicionais</td>
+</tr>
+</tbody>
+</table>
+<h4 id="botoes"><strong>Botões</strong></h4>
+<p>Opções de botões que podem ser solicitados pelo WebCheckout que sejam exibidos ao usuário</p>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Valor</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NONE</td>
+<td>0</td>
+<td>Nenhum botão deve ser exibido</td>
+</tr>
+<tr>
+<td>YES_NO</td>
+<td>1</td>
+<td>Devem ser exibidos botões com labels 'SIM/NÃO' ou 'YES/NO'</td>
+</tr>
+<tr>
+<td>OK_CANCEL</td>
+<td>2</td>
+<td>Devem ser exibidos botões com labels 'Confirma/Cancela' ou 'OK/CANCEL'</td>
+</tr>
+<tr>
+<td>OK</td>
+<td>3</td>
+<td>Deve ser exibido penas o botão 'OK' ou 'Confirma'</td>
+</tr>
+</tbody>
+</table>
+<h4 id="objeto-para-exibicao-de-um-menu-de-selecao"><strong>Objeto para exibição de um menu de seleção</strong></h4>
+<p>Objeto com os valores a serem apresentados para objetos do tipo LIST
+<div class="language-JSon highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">{</span><span class="w"> </span><span class="err">de</span><span class="kc">fault</span><span class="err">I</span><span class="kc">n</span><span class="err">dex</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="err">I</span><span class="kc">nte</span><span class="err">ger</span><span class="p">,</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="err">i</span><span class="kc">tens</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">           </span><span class="p">{</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">             </span><span class="err">re</span><span class="kc">turn</span><span class="err">Value</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="err">S</span><span class="kc">tr</span><span class="err">i</span><span class="kc">n</span><span class="err">g</span><span class="p">,</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">             </span><span class="err">cap</span><span class="kc">t</span><span class="err">io</span><span class="kc">n</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="err">S</span><span class="kc">tr</span><span class="err">i</span><span class="kc">n</span><span class="err">g</span><span class="w"> </span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">           </span><span class="p">}</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">          </span><span class="p">]</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="p">}</span>
+</span></code></pre></div></p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>defaultIndex</td>
+<td>Integer</td>
+<td>indice do valor default da lista, considerando o primeiro item como 0</td>
+</tr>
+<tr>
+<td>itens</td>
+<td>Array</td>
+<td>Array de objetos com as linhas do menu</td>
+</tr>
+<tr>
+<td>returnValue</td>
+<td>String</td>
+<td>valor de retorno do item</td>
+</tr>
+<tr>
+<td>caption</td>
+<td>String</td>
+<td>texto que deve ser exibido na lista</td>
+</tr>
+</tbody>
+</table>
+<h3 id="parametro-de-saida"><strong>Parâmetro de saída</strong></h3>
+<p>Esta informação sempre deve ser retornada independentemente se houve ou não coleta de dados.
+Para retornar a informação deve ser chamado o metodo <strong>response</strong> presente no objeto recebido no callback.</p>
+<h4 id="sintaxe"><strong>Sintaxe</strong></h4>
+<p><div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>    &lt;objCallback&gt;.response(&lt;valorColetado&gt;, &lt;botaoSelecionado&gt;)
+</span></code></pre></div>
+Onde:
+<strong>valorColetado:</strong> Deve conter a informação fornecida pelo usuário
+<strong>botaoSelecionado:</strong> Indica se foi pressionado um botão de 'Confirmação (0)' ou 'Cancelamento (-1)'</p>
+<h4 id="exemplo"><strong>Exemplo</strong></h4>
+<div class="language-javascript highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kd">var</span><span class="w"> </span><span class="nx">handleScreenReceived</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="p">(</span><span class="nx">msgCallback</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">Object</span><span class="p">.</span><span class="nx">hasOwn</span><span class="p">(</span><span class="nx">msgCallback</span><span class="p">,</span><span class="s1">&#39;callback&#39;</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">        </span><span class="nx">objTela</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">msgCallback</span><span class="p">.</span><span class="nx">callback</span><span class="p">;</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">        </span><span class="nx">objTela</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">msgCallback</span><span class="p">;</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">    </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="nx">objTela</span><span class="p">.</span><span class="nx">type</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="nx">callbackType</span><span class="p">.</span><span class="nx">LIST</span><span class="o">:</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="nx">callbackType</span><span class="p">.</span><span class="nx">CURRENCY</span><span class="o">:</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="nx">callbackType</span><span class="p">.</span><span class="nx">AMOUNT</span><span class="o">:</span>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="nx">callbackType</span><span class="p">.</span><span class="nx">NUMBER</span><span class="o">:</span>
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="nx">callbackType</span><span class="p">.</span><span class="nx">TEXT_BOX</span><span class="o">:</span>
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="nx">callbackType</span><span class="p">.</span><span class="nx">COMMAND</span><span class="o">:</span>
+</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="nx">callbackType</span><span class="p">.</span><span class="nx">DATE</span><span class="o">:</span>
+</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="nx">callbackType</span><span class="p">.</span><span class="nx">TITLE</span><span class="o">:</span>
+</span><span id="__span-3-17"><a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a><span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="nx">callbackType</span><span class="p">.</span><span class="nx">DISPLAY</span><span class="o">:</span>
+</span><span id="__span-3-18"><a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="nx">callbackType</span><span class="p">.</span><span class="nx">ACQUIRER</span><span class="o">:</span>
+</span><span id="__span-3-19"><a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a><span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="nx">callbackType</span><span class="p">.</span><span class="nx">TEXT</span><span class="o">:</span>
+</span><span id="__span-3-20"><a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a><span class="w">        </span><span class="k">default</span><span class="o">:</span>
+</span><span id="__span-3-21"><a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a><span class="w">            </span><span class="o">&lt;</span><span class="nx">Coletar</span><span class="w"> </span><span class="nx">ou</span><span class="w"> </span><span class="nx">exibir</span><span class="w"> </span><span class="nx">a</span><span class="w"> </span><span class="nx">informação</span><span class="w"> </span><span class="nx">solicitada</span><span class="o">&gt;</span>
+</span><span id="__span-3-22"><a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">response</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-23"><a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a><span class="w">              </span><span class="nx">objTela</span><span class="p">.</span><span class="nx">response</span><span class="p">(</span><span class="nx">response</span><span class="p">,</span><span class="w"> </span><span class="mf">0</span><span class="p">);</span>
+</span><span id="__span-3-24"><a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a><span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-25"><a id="__codelineno-3-25" name="__codelineno-3-25" href="#__codelineno-3-25"></a><span class="w">              </span><span class="nx">objTela</span><span class="p">.</span><span class="nx">response</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mf">1</span><span class="p">);</span><span class="w">       </span><span class="c1">// Retorno cancelando a coleta</span>
+</span><span id="__span-3-26"><a id="__codelineno-3-26" name="__codelineno-3-26" href="#__codelineno-3-26"></a><span class="w">            </span><span class="p">}</span>
+</span><span id="__span-3-27"><a id="__codelineno-3-27" name="__codelineno-3-27" href="#__codelineno-3-27"></a><span class="w">            </span><span class="k">break</span><span class="p">;</span>
+</span><span id="__span-3-28"><a id="__codelineno-3-28" name="__codelineno-3-28" href="#__codelineno-3-28"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-3-29"><a id="__codelineno-3-29" name="__codelineno-3-29" href="#__codelineno-3-29"></a><span class="p">}</span>
+</span></code></pre></div>
+<h3 id="cancelar-operacao"><strong>Cancelar operação</strong></h3>
+<p>Para realizar um cancelamento da operação em uma etapa do fluxo onde não há interação com o usuario, que são as mensagens onde o elemento <strong>button</strong> esta definido como <strong>NONE</strong> (exemplo: Solicitação de mensagem display "Aproxime o cartão"), é necessário que seja armazenado o ultimo objeto de callback recebido do WebCheckout. Quando houver a necessidade de cancelar a operação utilizar o método <strong>response</strong> do objeto armazenado para retornar <strong>-1</strong> no atributo <strong>botaoSelecionado</strong>.</p>
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var tab,labels=set.querySelector(".tabbed-labels");for(tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Integração sem telas">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Integração sem telas
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../TabelaDeUsoTiposDeDados/" class="md-footer__link md-footer__link--next" aria-label="Next: Tabela de uso dos tipos de dados">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Tabela de uso dos tipos de dados
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4Z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2023 Linx Sistemas e Consultoria Ltda
+    </div>
+  
+  
+</div>
+      
+        <div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://www.facebook.com/linxretail" target="_blank" rel="noopener" title="www.facebook.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.4.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2023 Fonticons, Inc.--><path d="M504 256C504 119 393 8 256 8S8 119 8 256c0 123.78 90.69 226.38 209.25 245V327.69h-63V256h63v-54.64c0-62.15 37-96.48 93.67-96.48 27.14 0 55.52 4.84 55.52 4.84v61h-31.28c-30.8 0-40.41 19.12-40.41 38.73V256h68.78l-11 71.69h-57.78V501C413.31 482.38 504 379.78 504 256z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://www.instagram.com/linxretail/" target="_blank" rel="noopener" title="www.instagram.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.4.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2023 Fonticons, Inc.--><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/PayHubLinx" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.4.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2023 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../../..", "features": ["content.tabs.link", "search.suggest", "search.tabs.link", "search.highlight", "header.autohide", "content.code.copy", "content.code.select", "content.code.annotate", "navigation.footer", "navigation.indexes"], "search": "../../../assets/javascripts/workers/search.f886a092.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.cd18aaf1.min.js"></script>
+      
+    
+  <script>document$.subscribe(() => {const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});})</script></body>
+</html>
